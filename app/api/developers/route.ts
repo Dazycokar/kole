@@ -12,7 +12,7 @@ export async function GET() {
     .map((d) => {
       const mine = db.properties.filter((p) => p.developerId === d.id && p.published).sort((a, b) => b.price - a.price);
       return {
-        id: d.id, name: d.name, devType: d.devType ?? "", devTypeLabel: devTypeLabel(d.devType), about: d.about ?? "",
+        id: d.id, name: d.name, devType: d.devType ?? "", devTypeLabel: devTypeLabel(d.devType), about: d.about ?? "", logoUrl: d.logoUrl ?? "",
         verified: !!d.verified, count: mine.length, areas: Array.from(new Set(mine.map((p) => p.area))).slice(0, 3),
         topPrice: mine[0]?.price ?? 0, photo: mine[0]?.photos[0] ?? "",
       };

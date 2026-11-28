@@ -31,6 +31,7 @@ export default async function DeveloperPage({ params }: { params: { id: string }
         <Link href="/developers" className="back">
           ← All developers
         </Link>
+        {d.logoUrl && <div className="developer-profile-logo"><img src={d.logoUrl} alt={`${d.company || d.name} logo`} /></div>}
         <div className="rank-head">
           <p className="kicker-d">{d.devType ? devTypeLabel(d.devType) : "Developer"}</p>
           <h1>{d.company || d.name}</h1>

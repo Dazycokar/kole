@@ -19,6 +19,7 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
     const u = db.users.find((x) => x.id === params.id && x.role === "developer");
     if (!u) return 404;
     u.company = d.company;
+    u.logoUrl = d.logoUrl;
     u.name = d.contactName || d.company;
     u.devType = d.devType;
     u.about = d.about;

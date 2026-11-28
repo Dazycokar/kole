@@ -26,6 +26,7 @@ export async function POST(req: NextRequest) {
     passwordHash: await hashPassword(crypto.randomBytes(24).toString("hex")),
     role: "developer",
     company: r.data.company,
+    logoUrl: r.data.logoUrl,
     devType: r.data.devType,
     about: r.data.about,
     rcNumber: r.data.rcNumber,

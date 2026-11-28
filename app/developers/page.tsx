@@ -50,8 +50,8 @@ export default async function Developers({ searchParams }: { searchParams: { typ
               return (
                 <Reveal key={d.id} delay={(i % 2) * 90}>
                   <Link className="dev" href={`/developers/${d.id}`}>
-                    <span className="dev-photo">
-                      <Photo photo={{ src: mine[0].photos[0] ?? "", alt: "" }} sizes="(max-width: 700px) 100vw, 40vw" />
+                    <span className={`dev-photo${d.logoUrl ? " has-logo" : ""}`}>
+                      {d.logoUrl ? <img className="dev-logo-image" src={d.logoUrl} alt={`${d.company || d.name} logo`} /> : <Photo photo={{ src: mine[0].photos[0] ?? "", alt: "" }} sizes="(max-width: 700px) 100vw, 40vw" />}
                     </span>
                     <span className="dev-body">
                       <b>{d.company || d.name}</b>

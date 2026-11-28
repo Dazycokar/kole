@@ -17,6 +17,7 @@ export default function AdminNav({ unread, pending, contacts = 0, name, isAdmin,
   const items = [
     { href: "/admin", label: "Listings", on: path === "/admin" || (path.startsWith("/admin/properties") && !path.endsWith("/new")), badge: 0 },
     { href: "/admin/properties/new", label: "Add property", on: path.endsWith("/new"), badge: 0 },
+    { href: "/admin/projects", label: "Ongoing projects", on: path.startsWith("/admin/projects"), badge: 0 },
     { href: "/admin/messages", label: "Messages", on: path.startsWith("/admin/messages"), badge: unread },
     { href: "/admin/developers", label: "Developers", on: path.startsWith("/admin/developers"), badge: pending },
     { href: "/admin/buyers", label: "Buyers", on: path.startsWith("/admin/buyers"), badge: 0 },

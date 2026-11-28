@@ -1,6 +1,6 @@
 import { AREAS, CITIES, type City } from "./areas";
 import { DOCS, STAGES, type Stage } from "./devtypes";
-import type { PStatus, PropType, Purpose, PropertyVideo } from "./types";
+import type { PStatus, PropType, Purpose, PropertyVideo, PurchaseOption } from "./types";
 import { isOurMedia } from "./supabase";
 
 export interface PropertyInput {
@@ -27,6 +27,9 @@ export interface PropertyInput {
   stage?: Stage;
   handover?: string;
   paymentPlan?: string;
+  ongoingProject: boolean;
+  purchaseOptions: PurchaseOption[];
+  investmentDetails?: string;
   docs: string[];
   status: PStatus;
   published: boolean;
@@ -57,7 +60,7 @@ export function parseProperty(body: Record<string, unknown>): Result {
   const type = body.type === "land" ? "land" : body.type === "house" ? "house" : null;
   if (!type) return { ok: false, error: "Choose whether this is a house or land." };
 
-  const purpose: Purpose = type === "land" ? "sale" : body.purpose === "rent" ? "rent" : "sale";
+  const purpose: Purpose = type === "land" ? "sale" : body.ongoingProject !== true && body.purpose === "rent" ? "rent" : "sale";
 
   const price = optNum(body.price, 1, 1e13, "Price");
   if (price.error || price.v === undefined) return { ok: false, error: price.error ?? "Add a price." };
@@ -104,6 +107,16 @@ export function parseProperty(body: Record<string, unknown>): Result {
   const handoverRaw = text(body.handover, 7);
   if (handoverRaw && !/^\d{4}-(0[1-9]|1[0-2])$/.test(handoverRaw)) return { ok: false, error: "Handover date should be a month and year." };
   const docs = (Array.isArray(body.docs) ? body.docs : []).filter((d): d is string => typeof d === "string" && (DOCS as readonly string[]).includes(d));
+  const ongoingProject = body.ongoingProject === true;
+  const purchaseOptions = Array.from(new Set(
+    (Array.isArray(body.purchaseOptions) ? body.purchaseOptions : [])
+      .filter((option): option is PurchaseOption => option === "full" || option === "installments" || option === "investment"),
+  ));
+  const paymentPlan = text(body.paymentPlan, 500);
+  if (ongoingProject && purchaseOptions.length === 0) return { ok: false, error: "Choose at least one way to buy or invest in this project." };
+  if (ongoingProject && purchaseOptions.includes("installments") && paymentPlan.length < 3) {
+    return { ok: false, error: "Add the installment payment schedule for this project." };
+  }
 
   const developerId = text(body.developerId, 60);
   if (!developerId) return { ok: false, error: "Choose the developer this property belongs to." };
@@ -116,7 +129,9 @@ export function parseProperty(body: Record<string, unknown>): Result {
       title, type, purpose, price: price.v, panorama: pano || undefined, videos,
       stage, docs: Array.from(new Set(docs)),
       handover: type === "house" && stage && stage !== "ready" && handoverRaw ? handoverRaw : undefined,
-      paymentPlan: text(body.paymentPlan, 500) || undefined, city, area, description, features, photos, status,
+      paymentPlan: paymentPlan || undefined, ongoingProject, purchaseOptions: ongoingProject ? purchaseOptions : [],
+      investmentDetails: ongoingProject && purchaseOptions.includes("investment") ? text(body.investmentDetails, 1000) || undefined : undefined,
+      city, area, description, features, photos, status,
       subtype: text(body.subtype, 40),
       priceNote: text(body.priceNote, 30),
       address: text(body.address, 120),

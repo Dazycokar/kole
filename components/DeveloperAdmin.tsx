@@ -7,6 +7,7 @@ import { DEV_TYPES, type DevType } from "@/lib/devtypes";
 export interface DevFormValues {
   id?: string;
   company: string;
+  logoUrl: string;
   devType: DevType | "";
   about: string;
   rcNumber: string;
@@ -15,18 +16,38 @@ export interface DevFormValues {
   contactEmail: string;
   verified: boolean;
 }
-export const emptyDev: DevFormValues = { company: "", devType: "", about: "", rcNumber: "", contactName: "", phone: "", contactEmail: "", verified: false };
+export const emptyDev: DevFormValues = { company: "", logoUrl: "", devType: "", about: "", rcNumber: "", contactName: "", phone: "", contactEmail: "", verified: false };
 
 /** Add or edit a developer the Kolé team works with. Contact details here are private to the team. */
 export function DeveloperForm({ initial, onDone }: { initial?: DevFormValues; onDone?: () => void }) {
   const router = useRouter();
   const [v, setV] = useState<DevFormValues>(initial ?? emptyDev);
   const [busy, setBusy] = useState(false);
+  const [logoBusy, setLogoBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const set = (k: keyof DevFormValues, val: string | boolean) => setV((cur) => ({ ...cur, [k]: val }));
 
+  async function uploadLogo(file?: File) {
+    if (!file) return;
+    setLogoBusy(true);
+    setError(null);
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("kind", "logo");
+    try {
+      const r = await fetch("/api/upload", { method: "POST", body: fd });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) setError(j.error || "Could not upload the developer logo.");
+      else set("logoUrl", j.url);
+    } catch {
+      setError("Could not reach the server to upload the logo.");
+    }
+    setLogoBusy(false);
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (logoBusy) return;
     setBusy(true);
     setError(null);
     try {
@@ -55,6 +76,21 @@ export function DeveloperForm({ initial, onDone }: { initial?: DevFormValues; on
           <span>Company name</span>
           <input value={v.company} onChange={(e) => set("company", e.target.value)} maxLength={80} required />
         </label>
+        <label className="field">
+          <span>Developer logo</span>
+          <input type="url" value={v.logoUrl.startsWith("https://") ? v.logoUrl : ""} onChange={(e) => set("logoUrl", e.target.value)} placeholder="https://…" maxLength={600} />
+          <small>Paste a secure image link or upload a JPG, PNG or WebP logo.</small>
+          <label className="btn plain small filebtn">
+            {logoBusy ? "Uploading logo…" : v.logoUrl.startsWith("/uploads/") || v.logoUrl.includes("/storage/v1/object/public/") ? "Replace logo" : "Upload logo"}
+            <input type="file" accept="image/jpeg,image/png,image/webp" disabled={logoBusy} onChange={(e) => uploadLogo(e.target.files?.[0])} />
+          </label>
+        </label>
+        {v.logoUrl && (
+          <div className="developer-logo-preview">
+            <img src={v.logoUrl} alt="Developer logo preview" />
+            <button type="button" className="linkbtn" onClick={() => set("logoUrl", "")}>Remove logo</button>
+          </div>
+        )}
         <label className="field">
           <span>Kind of developer</span>
           <select value={v.devType} onChange={(e) => set("devType", e.target.value)} required>
@@ -95,7 +131,7 @@ export function DeveloperForm({ initial, onDone }: { initial?: DevFormValues; on
         </p>
       )}
       <div className="acts">
-        <button className="btn solid small" type="submit" disabled={busy}>
+        <button className="btn solid small" type="submit" disabled={busy || logoBusy}>
           {busy ? "Saving…" : v.id ? "Save changes" : "Add developer"}
         </button>
         {onDone && (

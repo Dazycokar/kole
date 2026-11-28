@@ -11,6 +11,8 @@ export interface User {
   role: Role;
   phone?: string;
   company?: string;
+  /** Public developer logo URL. */
+  logoUrl?: string;
   /** Developer profile. */
   devType?: DevType;
   about?: string;
@@ -40,6 +42,7 @@ export type PublicUser = Omit<User, "passwordHash" | "authVersion">;
 export type PropType = "house" | "land";
 export type Purpose = "sale" | "rent";
 export type PStatus = "available" | "reserved" | "sold";
+export type PurchaseOption = "full" | "installments" | "investment";
 
 export interface PropertyVideo {
   url: string;
@@ -79,6 +82,12 @@ export interface Property {
   paymentPlan?: string;
   /** Documents the developer says are available to show. */
   docs?: string[];
+  /** Ongoing homes and estates shown on the dedicated Projects page. */
+  ongoingProject?: boolean;
+  /** Ways a buyer can participate in an ongoing project. */
+  purchaseOptions?: PurchaseOption[];
+  /** Optional explanation of the investment structure; not a return guarantee. */
+  investmentDetails?: string;
   /** Set by the admin after seeing the documents. Cleared when a developer edits the title or documents. */
   verified?: boolean;
   status: PStatus;

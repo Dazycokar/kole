@@ -15,6 +15,7 @@ npm run dev        # http://localhost:3000
 
 - **Buyers** sign up at `/register` (free) and log in at `/login`. Their dashboard (`/dashboard`) shows their saved shortlist, their chats with the Kolé team, and their details and password.
 - **The Kolé team (admin)**  The team dashboard at `/admin` is where you add and edit properties, add the developers you work with, answer buyer chats, see all buyers and what they saved, and handle partner requests.
+- **Ongoing projects** are managed under Admin > Ongoing projects and shown publicly at `/projects`. Mark a home or estate as ongoing, then select full purchase, installments and/or investment. Add an installment schedule and optional investment terms; the site introduces buyers to Kolé and does not take payments or guarantee returns.
 - **Developers** never log in. They open `/partner` and send a request. You add them under Admin > Developers, then pick them when you add a property. Their phone and email stay private to the team.
 
 ## What is in it
@@ -24,6 +25,7 @@ npm run dev        # http://localhost:3000
 - **A page for every nav link**: `/buildings`, `/lands`, `/top-buildings`, `/top-lands`, `/areas` (and `/areas/ikoyi` etc.), `/developers` and `/developers/<id>`, plus `/search`, `/saved`, `/about`, `/guide` and `/partner`.
 - **Built for buyers abroad**: each listing shows which title documents the developer can show, build stage, handover month, payment plan and when it was last updated. The admin can tick "Documents checked" on a listing and "Verified" on a developer. Buyers chat with Kolé (ready questions for a live video tour, document copies and escrow) and can say where they live so the team can plan a call. `/guide` has the 5 checks before paying.
 - **Developer types**: Luxury residential, Estate and land, Affordable and mortgage-ready, Commercial and mixed-use, Joint-venture, Individual and small. The Developers page filters by kind.
+- **Developer logos** can be uploaded or linked while adding or editing a developer; they appear on the public Developers pages.
 
 ## Notes
 

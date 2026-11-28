@@ -1,8 +1,10 @@
 import { isDevType, type DevType } from "./devtypes";
+import { isOurMedia } from "./supabase";
 
 export interface DeveloperInput {
   company: string;
   devType: DevType;
+  logoUrl?: string;
   about?: string;
   rcNumber?: string;
   contactName?: string;
@@ -18,6 +20,10 @@ export function parseDeveloper(b: Record<string, unknown>): { ok: true; data: De
   const company = t(b.company, 80);
   if (company.length < 2) return { ok: false, error: "Enter the developer's company name." };
   if (!isDevType(b.devType)) return { ok: false, error: "Choose the kind of developer." };
+  const logoUrl = t(b.logoUrl, 600);
+  if (logoUrl && !(/^\/uploads\/[a-f0-9]{24}\.(jpg|png|webp)$/.test(logoUrl) || /^https:\/\/[^\s]{4,500}$/.test(logoUrl) || isOurMedia(logoUrl))) {
+    return { ok: false, error: "Upload a logo or use a secure https image link." };
+  }
   const rcNumber = t(b.rcNumber, 20);
   if (rcNumber && !/^[A-Za-z0-9 \-\/]{3,20}$/.test(rcNumber)) return { ok: false, error: "The CAC number should be letters and numbers only." };
   const contactEmail = t(b.contactEmail, 120).toLowerCase();
@@ -26,6 +32,7 @@ export function parseDeveloper(b: Record<string, unknown>): { ok: true; data: De
     ok: true,
     data: {
       company, devType: b.devType,
+      logoUrl: logoUrl || undefined,
       about: t(b.about, 600) || undefined,
       rcNumber: rcNumber || undefined,
       contactName: t(b.contactName, 80) || undefined,

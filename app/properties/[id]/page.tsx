@@ -12,6 +12,7 @@ import SaveButton from "@/components/SaveButton";
 import { savedIds } from "@/lib/lists";
 import { DOCS, devTypeLabel, stageLabel } from "@/lib/devtypes";
 import { monthYear, shortDate } from "@/lib/dates";
+import { projectPurchaseLabel } from "@/lib/projects";
 
 export const dynamic = "force-dynamic";
 
@@ -47,8 +48,8 @@ export default async function PropertyPage({ params, searchParams }: { params: {
   return (
     <main className="page" id="top">
       <div className="wrap">
-        <Link href={p.type === "land" ? "/lands" : "/buildings"} className="back">
-          ← All {p.type === "land" ? "lands" : "buildings"}
+        <Link href={p.ongoingProject ? "/projects" : p.type === "land" ? "/lands" : "/buildings"} className="back">
+          ← {p.ongoingProject ? "All ongoing projects" : `All ${p.type === "land" ? "lands" : "buildings"}`}
         </Link>
 
         <div className="detail">
@@ -58,6 +59,7 @@ export default async function PropertyPage({ params, searchParams }: { params: {
             <div className="d-head">
               <div className="d-tags">
                 <span className="tag">{purposeLabel(p)}</span>
+                {p.ongoingProject && <span className="tag">Ongoing project</span>}
                 <span className={`tag status-${p.status}`}>{statusLabel(p)}</span>
                 {!p.published && <span className="tag">Hidden from the site</span>}
                 {p.verified && <span className="tag good">✓ Documents checked by Kolé</span>}
@@ -127,6 +129,16 @@ export default async function PropertyPage({ params, searchParams }: { params: {
               <section className="d-section">
                 <h2>Payment plan</h2>
                 <p className="d-desc">{p.paymentPlan}</p>
+              </section>
+            )}
+            {p.ongoingProject && (
+              <section className="d-section">
+                <h2>Ways to participate</h2>
+                <ul className="d-features">
+                  {(p.purchaseOptions ?? []).map((option) => <li key={option}>{projectPurchaseLabel(option)}</li>)}
+                </ul>
+                {p.investmentDetails && <p className="d-desc">{p.investmentDetails}</p>}
+                <p className="muted small">Kolé does not process payments or guarantee investment returns. Confirm all terms and have your lawyer review the documents before you commit.</p>
               </section>
             )}
 

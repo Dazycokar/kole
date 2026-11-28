@@ -20,6 +20,7 @@ export default async function AdminHome() {
   const stats: [string, number][] = [
     ["Listings", mine.length],
     ["Live on the site", mine.filter((p) => p.published).length],
+    ["Ongoing projects", mine.filter((p) => p.ongoingProject).length],
     ["Houses", mine.filter((p) => p.type === "house").length],
     ["Land", mine.filter((p) => p.type === "land").length],
     ["Saved by clients", db.saves.filter((s) => mine.some((p) => p.id === s.propertyId)).length],

@@ -46,7 +46,8 @@ export async function POST(req: NextRequest) {
   try {
     if (supabaseStorageOn) {
       const mime = ext === "jpg" ? "image/jpeg" : ext === "png" ? "image/png" : "image/webp";
-      return ok({ url: await putObject(`${pano ? "pano" : "photos"}/${name}`, buf, mime) }, 201);
+      const folder = pano ? "pano" : form.get("kind") === "logo" ? "logos" : "photos";
+      return ok({ url: await putObject(`${folder}/${name}`, buf, mime) }, 201);
     }
     await saveFile(name, buf);
   } catch {

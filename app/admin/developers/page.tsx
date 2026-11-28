@@ -44,7 +44,7 @@ export default async function Developers() {
 
       <div className="sec-head slim" style={{ marginTop: 40 }}>
         <h2>Developers we work with</h2>
-        <p>Add a developer here first, then pick them when you add a property. Only the name, kind and about text are public.</p>
+        <p>Add a developer here first, then pick them when you add a property. Their name, kind, about text and logo are public; contact details stay private.</p>
       </div>
       <div className="devpanel">
         <h3>Add a developer</h3>
@@ -70,6 +70,7 @@ export default async function Developers() {
                 return (
                   <tr key={d.id}>
                     <td>
+                      {d.logoUrl && <span className="admin-dev-logo"><img src={d.logoUrl} alt="" /></span>}
                       <b>{d.company || d.name}</b>
                       {d.demo && <span className="tag"> Sample</span>}
                       <p className="muted small">
@@ -90,7 +91,7 @@ export default async function Developers() {
                       <DeveloperRow
                         listings={n}
                         values={{
-                          id: d.id, company: d.company ?? d.name, devType: d.devType ?? "", about: d.about ?? "", rcNumber: d.rcNumber ?? "",
+                          id: d.id, company: d.company ?? d.name, logoUrl: d.logoUrl ?? "", devType: d.devType ?? "", about: d.about ?? "", rcNumber: d.rcNumber ?? "",
                           contactName: d.name !== d.company ? d.name : "", phone: d.phone ?? "", contactEmail: d.contactEmail ?? "", verified: !!d.verified,
                         }}
                       />

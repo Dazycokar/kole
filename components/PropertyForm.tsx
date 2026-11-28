@@ -5,7 +5,8 @@ import { useRef, useState } from "react";
 import { AREAS, CITIES, HOUSE_SUBTYPES, LAND_SUBTYPES, TITLE_DOCS, type City } from "@/lib/areas";
 import { naira } from "@/lib/format";
 import { DOCS, STAGES, type Stage } from "@/lib/devtypes";
-import type { Property, PropertyVideo } from "@/lib/types";
+import type { Property, PropertyVideo, PurchaseOption } from "@/lib/types";
+import { PROJECT_PURCHASE_OPTIONS } from "@/lib/projects";
 import VideoUpload from "./VideoUpload";
 import Photo from "./Photo";
 
@@ -13,6 +14,7 @@ interface Props {
   initial?: Property;
   isAdmin: boolean;
   developers: { id: string; name: string }[];
+  projectMode?: boolean;
 }
 
 const digits = (v: string) => v.replace(/[^\d]/g, "");
@@ -39,7 +41,7 @@ async function shrink(file: File, maxDim: number, limit = 3.5 * 1024 * 1024): Pr
   return file;
 }
 
-export default function PropertyForm({ initial, isAdmin, developers }: Props) {
+export default function PropertyForm({ initial, isAdmin, developers, projectMode = false }: Props) {
   const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);
   const editing = !!initial;
@@ -62,6 +64,9 @@ export default function PropertyForm({ initial, isAdmin, developers }: Props) {
   const [stage, setStage] = useState<Stage>(initial?.stage ?? "ready");
   const [handover, setHandover] = useState(initial?.handover ?? "");
   const [paymentPlan, setPaymentPlan] = useState(initial?.paymentPlan ?? "");
+  const [ongoingProject, setOngoingProject] = useState(initial?.ongoingProject ?? projectMode);
+  const [purchaseOptions, setPurchaseOptions] = useState<PurchaseOption[]>(initial?.purchaseOptions ?? (projectMode ? ["full"] : []));
+  const [investmentDetails, setInvestmentDetails] = useState(initial?.investmentDetails ?? "");
   const [docs, setDocs] = useState<string[]>(initial?.docs ?? []);
   const [description, setDescription] = useState(initial?.description ?? "");
   const [features, setFeatures] = useState((initial?.features ?? []).join("\n"));
@@ -154,6 +159,9 @@ export default function PropertyForm({ initial, isAdmin, developers }: Props) {
 
   const makeCover = (i: number) => setPhotos((p) => [p[i], ...p.filter((_, n) => n !== i)]);
   const removePhoto = (i: number) => setPhotos((p) => p.filter((_, n) => n !== i));
+  const togglePurchaseOption = (option: PurchaseOption, checked: boolean) => setPurchaseOptions((current) =>
+    checked ? Array.from(new Set([...current, option])) : current.filter((value) => value !== option),
+  );
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -165,6 +173,7 @@ export default function PropertyForm({ initial, isAdmin, developers }: Props) {
       features: features.split("\n").map((s) => s.trim()).filter(Boolean),
       photos, panorama, videos, status, published, developerId,
       stage: type === "house" ? stage : undefined, handover: type === "house" && stage !== "ready" ? handover : "", paymentPlan, docs,
+      ongoingProject, purchaseOptions, investmentDetails,
       ...(isAdmin ? { featured } : {}),
     };
     try {
@@ -180,7 +189,7 @@ export default function PropertyForm({ initial, isAdmin, developers }: Props) {
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
-      router.push("/admin");
+      router.push(ongoingProject ? "/admin/projects" : "/admin");
       router.refresh();
     } catch {
       setError("Could not reach the server. Check your connection.");
@@ -206,6 +215,32 @@ export default function PropertyForm({ initial, isAdmin, developers }: Props) {
             Land
           </button>
         </div>
+        {isAdmin && (
+          <div className="project-switch">
+            <label className="check">
+              <input type="checkbox" checked={ongoingProject} onChange={(e) => {
+                setOngoingProject(e.target.checked);
+                if (e.target.checked) setPurpose("sale");
+                if (e.target.checked && purchaseOptions.length === 0) setPurchaseOptions(["full"]);
+              }} />
+              <span>Show this as an ongoing project</span>
+            </label>
+            <p className="form-note">For homes under construction and estates still being developed. It will appear on the dedicated Projects page.</p>
+            {ongoingProject && (
+              <>
+                <p className="form-note">Choose every purchase route the developer currently offers:</p>
+                <div className="checks">
+                  {PROJECT_PURCHASE_OPTIONS.map((option) => (
+                    <label key={option.id} className="check">
+                      <input type="checkbox" checked={purchaseOptions.includes(option.id)} onChange={(e) => togglePurchaseOption(option.id, e.target.checked)} />
+                      <span>{option.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        )}
         <div className="fgrid two">
           <label className="field wide2">
             <span>Title</span>
@@ -222,7 +257,7 @@ export default function PropertyForm({ initial, isAdmin, developers }: Props) {
           {type === "house" && (
             <label className="field">
               <span>Sale or rent</span>
-              <select value={purpose} onChange={(e) => setPurpose(e.target.value as "sale" | "rent")}>
+              <select value={purpose} disabled={ongoingProject} onChange={(e) => setPurpose(e.target.value as "sale" | "rent")}>
                 <option value="sale">For sale</option>
                 <option value="rent">For rent</option>
               </select>
@@ -389,10 +424,24 @@ export default function PropertyForm({ initial, isAdmin, developers }: Props) {
             )}
           </div>
         )}
-        <label className="field">
-          <span>Payment plan (optional)</span>
-          <textarea rows={3} maxLength={500} value={paymentPlan} onChange={(e) => setPaymentPlan(e.target.value)} placeholder="e.g. 40% on subscription, balance in three stages tied to construction milestones. Payments go to a lawyer-held escrow account." />
-        </label>
+        {ongoingProject && purchaseOptions.includes("installments") && (
+          <label className="field">
+            <span>Installment payment schedule</span>
+            <textarea rows={3} maxLength={500} required value={paymentPlan} onChange={(e) => setPaymentPlan(e.target.value)} placeholder="e.g. 40% on subscription, with the balance in three stages tied to construction milestones." />
+          </label>
+        )}
+        {(!ongoingProject || !purchaseOptions.includes("installments")) && (
+          <label className="field">
+            <span>Payment plan (optional)</span>
+            <textarea rows={3} maxLength={500} value={paymentPlan} onChange={(e) => setPaymentPlan(e.target.value)} placeholder="e.g. 40% on subscription, with the balance in three stages tied to construction milestones." />
+          </label>
+        )}
+        {ongoingProject && purchaseOptions.includes("investment") && (
+          <label className="field">
+            <span>Investment structure and terms (optional)</span>
+            <textarea rows={3} maxLength={1000} value={investmentDetails} onChange={(e) => setInvestmentDetails(e.target.value)} placeholder="Describe the investment structure, eligibility and risks. Do not promise returns unless they are documented and verified." />
+          </label>
+        )}
       </fieldset>
 
       <fieldset>

@@ -9,6 +9,7 @@ export function publicProperty(db: Db, p: Property) {
     beds: p.beds, baths: p.baths, parking: p.parking, sizeSqm: p.sizeSqm, plotSqm: p.plotSqm,
     titleDoc: p.titleDoc, description: p.description, features: p.features, photos: p.photos, panorama: p.panorama, videos: p.videos ?? [],
     stage: p.stage, handover: p.handover, paymentPlan: p.paymentPlan, docs: p.docs ?? [], verified: !!p.verified,
+    ongoingProject: !!p.ongoingProject, purchaseOptions: p.purchaseOptions ?? [], investmentDetails: p.investmentDetails,
     status: p.status, featured: p.featured, demo: !!p.demo, developerName: p.developerName,
     developerVerified: !!dev?.verified, developerType: dev?.devType,
   };
