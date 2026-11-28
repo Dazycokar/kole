@@ -282,7 +282,7 @@ export default async function Home() {
           <Link href="/lands">Lands</Link>
           <Link href="/top-buildings">Top buildings</Link>
           <Link href="/top-lands">Top lands</Link>
-          <Link href="/areas">Areas</Link>
+          <Link href="/projects">Ongoing projects</Link>
           <Link href="/developers">Developers</Link>
           <Link href="/about">About</Link>
           <Link href="/guide">Buying from abroad</Link>

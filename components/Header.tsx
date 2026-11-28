@@ -9,11 +9,10 @@ import DismissibleDetails from "./DismissibleDetails";
 
 const LINKS = [
   { href: "/buildings", label: "Buildings" },
-  { href: "/projects", label: "Projects" },
   { href: "/lands", label: "Lands" },
   { href: "/top-buildings", label: "Top buildings" },
   { href: "/top-lands", label: "Top lands" },
-  { href: "/areas", label: "Areas" },
+  { href: "/projects", label: "Ongoing projects" },
   { href: "/developers", label: "Developers" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
