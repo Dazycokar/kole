@@ -33,7 +33,9 @@ export default function PropertyCard({ p, sizes, saved = false, rank }: { p: Pro
         {p.status !== "available" && <span className="pill pill-status">{statusLabel(p)}</span>}
         {p.demo && <span className="pill">Sample</span>}
         <span className="go" aria-hidden="true">
-          ↗
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
         </span>
       </div>
       <div className="card-save">

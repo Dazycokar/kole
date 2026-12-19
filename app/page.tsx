@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { AREAS, CITIES } from "@/lib/areas";
 import { getUser } from "@/lib/auth";
 import { readDb } from "@/lib/db";
 import { publishedOnly } from "@/lib/queries";
@@ -22,6 +21,15 @@ export default async function Home() {
   const [db, user] = await Promise.all([readDb(), getUser()]);
   const live = publishedOnly(db);
   const saved = savedIds(db, user);
+  const listedAreas = Array.from(
+    live.reduce((areas, property) => {
+      const key = `${property.city}:${property.area}`;
+      const area = areas.get(key);
+      if (area) area.count += 1;
+      else areas.set(key, { area: property.area, city: property.city, count: 1 });
+      return areas;
+    }, new Map<string, { area: string; city: string; count: number }>()),
+  ).map(([, area]) => area);
 
   const tb = topBuildings(live, 5);
   const tl = topLands(live, 6);
@@ -172,23 +180,24 @@ export default async function Home() {
               <p>Browse local government areas and popular locations across Lagos, Abuja, Ogun and Oyo.</p>
             </div>
           </Reveal>
-          <div className="alist">
-            {CITIES.flatMap((c) => AREAS[c].map((a) => ({ a, c }))).map(({ a, c }) => {
-              const n = live.filter((p) => p.area === a).length;
-              return (
-                <Link key={a} href={`/areas/${slugify(a)}`} className="arow">
-                  <span className="ar-name">{a}</span>
-                  <span className="ar-city">{c}</span>
+          {listedAreas.length ? (
+            <div className="alist">
+              {listedAreas.map(({ area, city, count }) => (
+                <Link key={`${city}:${area}`} href={`/areas/${slugify(area)}`} className="arow">
+                  <span className="ar-name">{area}</span>
+                  <span className="ar-city">{city}</span>
                   <span className="ar-n">
-                    {n} {n === 1 ? "listing" : "listings"}
+                    {count} {count === 1 ? "listing" : "listings"}
                   </span>
                   <span className="ar-photo" aria-hidden="true">
-                    <Photo photo={{ src: AREA_PHOTO[a] ?? "", alt: "" }} sizes="220px" />
+                    <Photo photo={{ src: AREA_PHOTO[area] ?? "", alt: "" }} sizes="220px" />
                   </span>
                 </Link>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="empty">Locations will appear here as properties are listed.</div>
+          )}
         </div>
       </section>
 

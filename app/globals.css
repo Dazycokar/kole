@@ -175,6 +175,7 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.3rem
 .card-top { position: absolute; z-index: 4; top: 16px; left: 16px; right: 16px; padding-right: 96px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 /* the arrow is pinned top-right at one fixed size, so it looks identical at every screen width */
 .go { position: absolute; top: 0; right: 0; flex: none; width: 40px; height: 40px; min-width: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #12151f; font-size: 1.1rem; line-height: 1; font-family: var(--font-body); transition: transform 0.5s var(--ease), background 0.3s; }
+.pcard .go svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .card:hover .go, .card:focus-within .go { transform: rotate(45deg); background: var(--accent); }
 .card-body { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 22px; }
 .card h3 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 2.8vw, 2.5rem); line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
