@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AREAS } from "@/lib/areas";
+import { AREAS, CITIES, type City } from "@/lib/areas";
 import { nairaShort } from "@/lib/format";
 import { sized } from "@/lib/img";
 
@@ -17,7 +17,7 @@ const PRICES: [string, string][] = [
   ["", "Any price"], ["100000000", "Up to ₦100M"], ["250000000", "Up to ₦250M"], ["500000000", "Up to ₦500M"],
   ["1000000000", "Up to ₦1B"], ["2000000000", "Up to ₦2B"],
 ];
-const ALL_AREAS = [...AREAS.Lagos, ...AREAS.Abuja];
+const ALL_AREAS = CITIES.flatMap((city) => AREAS[city]);
 
 /** The search box on the hero photo. It counts matches as you type and suggests listings you can open straight away. */
 export default function HeroSearch() {
@@ -81,7 +81,7 @@ export default function HeroSearch() {
   }
 
   const showList = open && hits.length > 0;
-  const areasShown = city ? AREAS[city as "Lagos" | "Abuja"] : ALL_AREAS;
+  const areasShown = city ? AREAS[city as City] : ALL_AREAS;
 
   return (
     <form className="hsearch" ref={box} onSubmit={submit} role="search" aria-label="Search properties">
@@ -105,7 +105,7 @@ export default function HeroSearch() {
                 if (e.key === "ArrowUp") { e.preventDefault(); setCursor((c) => Math.max(-1, c - 1)); }
                 if (e.key === "Escape") setOpen(false);
               }}
-              placeholder="Try Ikoyi, Maitama, penthouse, pool…"
+              placeholder="Try Ikoyi, Maitama, Ibadan, penthouse, pool…"
               autoComplete="off"
               role="combobox"
               aria-expanded={showList}
@@ -135,9 +135,11 @@ export default function HeroSearch() {
         <label className="hs-f">
           <span>City</span>
           <select value={city} onChange={(e) => { setCity(e.target.value); setArea(""); }}>
-            <option value="">Lagos and Abuja</option>
+            <option value="">All locations</option>
             <option value="Lagos">Lagos</option>
             <option value="Abuja">Abuja</option>
+            <option value="Ogun">Ogun</option>
+            <option value="Oyo">Oyo</option>
           </select>
         </label>
         <label className="hs-f">

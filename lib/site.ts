@@ -2,7 +2,7 @@
 export const SITE = {
   name: "Kolé",
   kicker: "Kọ́lé · Yoruba · to build a house",
-  tagline: "Houses and land in Lagos and Abuja.",
+  tagline: "Houses and land across Lagos, Abuja, Ogun and Oyo.",
   description:
-    "Browse new houses and land from developers in Ikoyi, Lekki, Victoria Island and Banana Island in Lagos, and Maitama, Asokoro and Guzape in Abuja. Chat with the developer about any property.",
+    "Browse new houses and land from developers across Lagos, Abuja, Ogun and Oyo. Chat with the developer about any property.",
 };

@@ -4,7 +4,7 @@ const COPY = {
   register: {
     kicker: "Create your account",
     title: "Find it. See it. Ask us.",
-    lead: "Property in Lagos and Abuja, shown the way it should be: in 3D, in video, with the documents spelled out.",
+    lead: "Property across Lagos, Abuja, Ogun and Oyo, shown the way it should be: in 3D, in video, with the documents spelled out.",
     points: [
       ["Save what you like", "Build a shortlist and come back to it from any device."],
       ["See before you fly", "3D views, walk-through videos and 360° tours of every listing."],

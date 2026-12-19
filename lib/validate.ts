@@ -66,7 +66,7 @@ export function parseProperty(body: Record<string, unknown>): Result {
   if (price.error || price.v === undefined) return { ok: false, error: price.error ?? "Add a price." };
 
   const city = CITIES.find((c) => c === body.city);
-  if (!city) return { ok: false, error: "Choose Lagos or Abuja." };
+  if (!city) return { ok: false, error: "Choose Lagos, Abuja, Ogun or Oyo." };
   const area = text(body.area, 60);
   if (!AREAS[city].includes(area)) return { ok: false, error: `Choose an area in ${city}.` };
 

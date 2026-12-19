@@ -51,7 +51,7 @@ const DEVS: { name: string; email: string; devType: DevType; about: string }[] =
   { name: "Aurum Court Developments", email: "sample.aurum@kole.local", devType: "luxury", about: "Sample developer. Waterfront and Ikoyi luxury residences." },
   { name: "Gidi Heights Limited", email: "sample.gidi@kole.local", devType: "commercial", about: "Sample developer. Towers and apartments on Lagos Island." },
   { name: "Capital Crest Homes", email: "sample.capital@kole.local", devType: "luxury", about: "Sample developer. Detached homes in Maitama, Asokoro and Guzape." },
-  { name: "Terra Plots & Estates", email: "sample.terra@kole.local", devType: "estate", about: "Sample developer. Surveyed plots in Lagos and Abuja." },
+  { name: "Terra Plots & Estates", email: "sample.terra@kole.local", devType: "estate", about: "Sample developer. Surveyed plots across Lagos, Abuja, Ogun and Oyo." },
 ];
 
 const SAMPLES: Seed[] = [

@@ -21,7 +21,7 @@ const digits = (v: string) => v.replace(/[^\d]/g, "");
 const withCommas = (v: string) => (v ? Number(v).toLocaleString("en-US") : "");
 
 /** Shrinks a photo in the browser so it stays under the 4.5 MB request limit on Vercel. Small files pass through untouched. */
-async function shrink(file: File, maxDim: number, limit = 3.5 * 1024 * 1024): Promise<File> {
+async function shrink(file: File, maxDim: number, limit = 3.5 * 1024 * 1024, qualities = [0.88, 0.8, 0.7, 0.6]): Promise<File> {
   if (file.size <= limit && file.type !== "image/png") return file;
   if (file.size <= 1.5 * 1024 * 1024) return file;
   try {
@@ -31,7 +31,7 @@ async function shrink(file: File, maxDim: number, limit = 3.5 * 1024 * 1024): Pr
     c.width = Math.round(bmp.width * scale);
     c.height = Math.round(bmp.height * scale);
     c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
-    for (const q of [0.88, 0.8, 0.7, 0.6]) {
+    for (const q of qualities) {
       const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/jpeg", q));
       if (blob && blob.size <= limit) return new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
     }
@@ -129,7 +129,7 @@ export default function PropertyForm({ initial, isAdmin, developers, projectMode
     setPhotoError(null);
     setPanoBusy(true);
     const fd = new FormData();
-    fd.append("file", await shrink(f, 4096));
+    fd.append("file", await shrink(f, 8192, 3.9 * 1024 * 1024, [0.92, 0.88, 0.84, 0.8, 0.76, 0.72]));
     fd.append("kind", "pano");
     try {
       const r = await fetch("/api/upload", { method: "POST", body: fd });
@@ -279,7 +279,7 @@ export default function PropertyForm({ initial, isAdmin, developers, projectMode
             <input value={priceNote} onChange={(e) => setPriceNote(e.target.value)} placeholder={purpose === "rent" ? "per year" : "negotiable"} maxLength={30} />
           </label>
           <label className="field">
-            <span>City</span>
+            <span>Location</span>
             <select value={city} onChange={(e) => changeCity(e.target.value as City)}>
               {CITIES.map((c) => (
                 <option key={c}>{c}</option>
@@ -446,7 +446,7 @@ export default function PropertyForm({ initial, isAdmin, developers, projectMode
 
       <fieldset>
         <legend>360° tour (optional)</legend>
-        <p className="form-note">Upload one panorama photo (a 2:1 wide image from a 360 camera or your phone&apos;s panorama mode, shrunk automatically if large). Clients get a walk-around tab on the listing. Every listing with two or more photos already gets the 3D photo view.</p>
+        <p className="form-note">Upload one high-resolution 2:1 panorama from a 360 camera or your phone&apos;s panorama mode. It is optimized for upload while preserving as much detail as possible. Clients get a walk-around tab on the listing. Every listing with two or more photos already gets the 3D photo view.</p>
         {panorama && (
           <p className="form-note">
             360 photo added. <button type="button" className="linkbtn" onClick={() => setPanorama("")}>Remove</button>

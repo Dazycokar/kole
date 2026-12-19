@@ -50,7 +50,7 @@ export default async function Home() {
             <h1 className="wordmark" aria-label={SITE.name}>
               Kol<span>é</span>
             </h1>
-            <p className="lede">Find a home or plot in Lagos and Abuja. Explore it in 3D, then speak with our team before you visit.</p>
+            <p className="lede">Find a home or plot across Lagos, Abuja, Ogun and Oyo. Explore it in 3D, then speak with our team before you visit.</p>
           </div>
         </div>
         <div className="khero-search wrap">
@@ -169,7 +169,7 @@ export default async function Home() {
           <Reveal>
             <div className="sec-head">
               <h2>Where we list</h2>
-              <p>Lagos Island, the Lekki axis and the luxury districts of Abuja.</p>
+              <p>Browse local government areas and popular locations across Lagos, Abuja, Ogun and Oyo.</p>
             </div>
           </Reveal>
           <div className="alist">

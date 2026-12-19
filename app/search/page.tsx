@@ -6,5 +6,5 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Search" };
 
 export default function Search({ searchParams }: { searchParams: SP }) {
-  return <ListingsView values={readFilters(searchParams)} basePath="/search" title="Search every listing" intro="Buildings and land across Lagos and Abuja." />;
+  return <ListingsView values={readFilters(searchParams)} basePath="/search" title="Search every listing" intro="Buildings and land across Lagos, Abuja, Ogun and Oyo." />;
 }

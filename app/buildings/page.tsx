@@ -6,5 +6,5 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Buildings" };
 
 export default function Buildings({ searchParams }: { searchParams: SP }) {
-  return <ListingsView values={readFilters(searchParams)} basePath="/buildings" lockType="house" title="Buildings" intro="Houses, duplexes, apartments and penthouses from developers in Lagos and Abuja." />;
+  return <ListingsView values={readFilters(searchParams)} basePath="/buildings" lockType="house" title="Buildings" intro="Houses, duplexes, apartments and penthouses across Lagos, Abuja, Ogun and Oyo." />;
 }

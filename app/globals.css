@@ -739,10 +739,10 @@ a.card-hit { display: block; }
 .dev { display: grid; grid-template-columns: 150px minmax(0, 1fr); border-radius: 26px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); text-decoration: none; transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease); height: 100%; }
 .dev:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .dev-photo { position: relative; min-height: 150px; }
-.dev-photo.has-logo { display: grid; place-items: center; padding: 18px; background: var(--bg); }
-.dev-logo-image { display: block; width: 100%; height: 100%; max-height: 114px; object-fit: contain; }
+.dev-photo.has-logo { display: grid; place-items: center; padding: 18px; overflow: hidden; background: var(--bg); }
+.dev-logo-image { display: block; width: 100%; height: 114px; max-width: 114px; object-fit: contain; object-position: center; }
 .developer-logo-preview { display: flex; align-items: center; gap: 12px; }
-.developer-logo-preview img { width: 120px; height: 80px; padding: 8px; object-fit: contain; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.developer-logo-preview img { display: block; flex: 0 0 120px; width: 120px; height: 80px; max-width: 100%; padding: 8px; object-fit: contain; object-position: center; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .developer-profile-logo { display: grid; place-items: center; width: 164px; height: 110px; margin: 0 0 20px; padding: 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
 .developer-profile-logo img { width: 100%; height: 100%; object-fit: contain; }
 .admin-dev-logo { display: inline-grid; place-items: center; width: 42px; height: 42px; margin-right: 10px; padding: 4px; vertical-align: middle; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }

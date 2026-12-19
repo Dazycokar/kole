@@ -42,9 +42,9 @@ export default function FilterBar({ values, basePath = "/search", lockType }: { 
           <input name="q" defaultValue={values.q ?? ""} placeholder="Ikoyi, duplex, pool…" />
         </label>
         <label className="field">
-          <span>City</span>
+          <span>Location</span>
           <select name="city" defaultValue={values.city ?? ""}>
-            <option value="">Lagos and Abuja</option>
+            <option value="">All locations</option>
             {CITIES.map((c) => (
               <option key={c} value={c}>
                 {c}

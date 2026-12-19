@@ -19,7 +19,7 @@ export default async function Areas() {
         <div className="rank-head">
           <p className="kicker-d">Where we list</p>
           <h1>Areas</h1>
-          <p>Lagos Island, the Lekki axis and the luxury districts of Abuja. Pick a neighbourhood to see everything listed there.</p>
+          <p>Local government areas and popular neighbourhoods across Lagos, Abuja, Ogun and Oyo. Pick a location to see everything listed there.</p>
         </div>
         {CITIES.map((city) => (
           <section key={city} className="area-city">

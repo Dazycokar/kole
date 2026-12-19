@@ -8,7 +8,7 @@ import Reveal from "@/components/Reveal";
 export const metadata: Metadata = { title: "About" };
 
 const STEPS = [
-  { t: "Look", d: "Browse buildings and land in Lagos and Abuja. Open any listing in 3D, or in a 360° tour where one is available." },
+  { t: "Look", d: "Browse buildings and land across Lagos, Abuja, Ogun and Oyo. Open any listing in 3D, or in a 360° tour where one is available." },
   { t: "Ask", d: "Save the ones you like and ask the Kolé team about them: price, documents, a live video tour or an inspection." },
   { t: "Check", d: "We show which title documents the developer says they hold. A tick means our team has seen them. Your own lawyer still does the final check." },
   { t: "Decide", d: "We deal with the developer and bring you the answers, so you never have to chase anyone yourself." },
@@ -37,7 +37,7 @@ export default function About() {
           <Reveal className="about-text">
             <h2>Why Kolé exists</h2>
             <p>Buying a building or a plot in Nigeria can be hard, most of all when you live abroad. You cannot walk the site, you do not know who to trust, and the papers are easy to get wrong. Developers have the opposite problem: good projects, but buyers who hesitate because they cannot see or check anything.</p>
-            <p>Kolé sits between the two. We list developers&apos; buildings and land across Lagos Island, the Lekki axis and the luxury districts of Abuja. Buyers see them clearly and ask us anything. We take the questions to the developer and bring back the answers.</p>
+            <p>Kolé sits between the locations. We list developers&apos; buildings and land across Lagos, Abuja, Ogun and Oyo. Buyers see them clearly and ask us anything. We take the questions to the developer and bring back the answers.</p>
             <p>
               The name comes from the Yoruba <i>kọ́lé</i>, to build a house.
             </p>

@@ -18,7 +18,7 @@ export default function Guide() {
         <div className="rank-head">
           <p className="kicker-d">For buyers abroad</p>
           <h1>5 checks before you pay</h1>
-          <p>Buying in Lagos or Abuja from another country is easier when you do these in order. Kolé is the go-between: you deal with Kolé and we deal with the developer. This website does not take payments, and it does not replace your own lawyer.</p>
+          <p>Buying in Lagos, Abuja, Ogun or Oyo from another country is easier when you do these in order. Kolé is the go-between: you deal with Kolé and we deal with the developer. This website does not take payments, and it does not replace your own lawyer.</p>
         </div>
         <ol className="checks-list">
           {CHECKS.map((c, i) => (
