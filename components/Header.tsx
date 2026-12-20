@@ -6,6 +6,7 @@ import { SITE } from "@/lib/site";
 import ThemeToggle from "./ThemeToggle";
 import LogoutButton from "./LogoutButton";
 import DismissibleDetails from "./DismissibleDetails";
+import NotificationCenter from "./NotificationCenter";
 
 const LINKS = [
   { href: "/buildings", label: "Buildings" },
@@ -49,21 +50,24 @@ export default async function Header() {
 
       <div className="nav-end">
         {user ? (
-          <DismissibleDetails className="acct">
-            <summary aria-label="Your account">
-              <span className="avatar" aria-hidden="true">
-                {user.name.trim().charAt(0).toUpperCase() || "K"}
-              </span>
-              <span className="acct-name">{user.name.split(" ")[0]}</span>
-              {unread > 0 && <span className="dot">{unread}</span>}
-            </summary>
-            <div className="menu-list acct-list">
-              <Link href={dashHref}>{staff ? "Team dashboard" : "My dashboard"}</Link>
-              {!staff && <Link href="/saved">Saved properties{saved > 0 ? ` (${saved})` : ""}</Link>}
-              <Link href={messagesHref}>Messages{unread > 0 ? ` (${unread})` : ""}</Link>
-              <LogoutButton name={user.name} className="menu-out" />
-            </div>
-          </DismissibleDetails>
+          <>
+            <NotificationCenter />
+            <DismissibleDetails className="acct">
+              <summary aria-label="Your account">
+                <span className="avatar" aria-hidden="true">
+                  {user.name.trim().charAt(0).toUpperCase() || "K"}
+                </span>
+                <span className="acct-name">{user.name.split(" ")[0]}</span>
+                {unread > 0 && <span className="dot">{unread}</span>}
+              </summary>
+              <div className="menu-list acct-list">
+                <Link href={dashHref}>{staff ? "Team dashboard" : "My dashboard"}</Link>
+                {!staff && <Link href="/saved">Saved properties{saved > 0 ? ` (${saved})` : ""}</Link>}
+                <Link href={messagesHref}>Messages{unread > 0 ? ` (${unread})` : ""}</Link>
+                <LogoutButton name={user.name} className="menu-out" />
+              </div>
+            </DismissibleDetails>
+          </>
         ) : (
           <>
             <Link className="pill-btn hide-sm" href="/login">

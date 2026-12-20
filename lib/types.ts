@@ -155,6 +155,8 @@ export interface Db {
   saves: Save[];
   partnerRequests: PartnerRequest[];
   contacts: ContactMessage[];
+  notifications: UserNotification[];
+  pushSubscriptions: BrowserPushSubscription[];
   passwordResets?: PasswordReset[];
 }
 
@@ -192,6 +194,24 @@ export interface PartnerRequest {
 export interface Save {
   userId: string;
   propertyId: string;
+  createdAt: string;
+}
+
+export interface UserNotification {
+  id: string;
+  userId: string;
+  kind: "message" | "project";
+  title: string;
+  body: string;
+  url: string;
+  createdAt: string;
+  readAt?: string;
+}
+
+export interface BrowserPushSubscription {
+  userId: string;
+  endpoint: string;
+  keys: { p256dh: string; auth: string };
   createdAt: string;
 }
 

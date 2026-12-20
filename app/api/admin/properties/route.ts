@@ -4,6 +4,8 @@ import { mutate } from "@/lib/db";
 import { getUser, isAdmin } from "@/lib/auth";
 import { err, ok, readJson, sameOrigin } from "@/lib/http";
 import { parseProperty } from "@/lib/validate";
+import { notifyProjectPublished } from "@/lib/notifications";
+import { sendPushNotifications } from "@/lib/web-push";
 import type { Property } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +23,7 @@ export async function POST(req: NextRequest) {
   const d = parsed.data;
 
   const now = new Date().toISOString();
-  const property = await mutate((db) => {
+  const result = await mutate((db) => {
     const dev = db.users.find((u) => u.id === d.developerId && u.role === "developer");
     if (!dev) return null;
     const p: Property = {
@@ -34,8 +36,9 @@ export async function POST(req: NextRequest) {
       updatedAt: now,
     };
     db.properties.push(p);
-    return p;
+    return { property: p, notifications: notifyProjectPublished(db, p) };
   });
-  if (!property) return err("That developer was not found. Add them under Developers first.", 400);
-  return ok({ property }, 201);
+  if (!result) return err("That developer was not found. Add them under Developers first.", 400);
+  await sendPushNotifications(result.notifications);
+  return ok({ property: result.property }, 201);
 }

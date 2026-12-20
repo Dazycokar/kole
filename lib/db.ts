@@ -99,6 +99,8 @@ function normalise(db: Db): Db {
   db.teams ??= [];
   db.contacts ??= [];
   db.passwordResets ??= [];
+  db.notifications ??= [];
+  db.pushSubscriptions ??= [];
   return db;
 }
 

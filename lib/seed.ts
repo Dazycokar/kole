@@ -245,5 +245,7 @@ export async function buildSeed(): Promise<Db> {
     messages: [],
     saves: [],
     partnerRequests: [],
+    notifications: [],
+    pushSubscriptions: [],
   };
 }

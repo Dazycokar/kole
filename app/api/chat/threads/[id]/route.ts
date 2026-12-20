@@ -9,6 +9,8 @@ import { ASSISTANT, rerouteIfNeeded, respondToClient } from "@/lib/assistant";
 import { checkAttachments, toChatAttachment } from "@/lib/chatfiles";
 import { err, ok, limited, readJson, sameOrigin, str } from "@/lib/http";
 import type { ChatMessage, Db, Message, Thread, User } from "@/lib/types";
+import { notifyMessageRecipients } from "@/lib/notifications";
+import { sendPushNotifications } from "@/lib/web-push";
 
 export const dynamic = "force-dynamic";
 type Ctx = { params: { id: string } };
@@ -101,6 +103,7 @@ export async function POST(req: NextRequest, { params }: Ctx) {
     t.updatedAt = now;
     if (side === "client") t.clientReadAt = now;
     else t.staffReadAt = now;
+    const notifications = notifyMessageRecipients(db, t, user, text, files.length > 0);
     const property = side === "client" ? db.properties.find((x) => x.id === t.propertyId) : undefined;
     const autoReply = side === "client" && property && !db.messages.some((x) => x.threadId === t.id && x.senderRole === "staff")
       ? {
@@ -110,10 +113,11 @@ export async function POST(req: NextRequest, { params }: Ctx) {
           history: db.messages.filter((x) => x.threadId === t.id).slice(-8).map(({ senderRole, body }) => ({ senderRole, body })),
         }
       : null;
-    return { status: 200 as const, view: view(db, t, side, user), autoReply };
+    return { status: 200 as const, view: view(db, t, side, user), autoReply, notifications };
   });
   if (result.status === 404) return err("Conversation not found.", 404);
   if (result.status === 403) return err("You cannot write in this conversation.", 403);
+  await sendPushNotifications(result.notifications);
   const autoReply = result.autoReply;
   if (!autoReply) return ok(result.view);
 

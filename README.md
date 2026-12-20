@@ -48,6 +48,11 @@ Every listing with two or more photos gets the 3D view: large photos in depth, a
 ## Teams
 
 Admin, then Teams: create teams (for example "Ikoyi Desk", "Abuja Desk"), list the areas each covers, and add members with their own logins. A new enquiry goes to the team covering the property's area (otherwise the least busy team). Buyers see the team name on the chat, on each reply and under "Teams attending to you" on their dashboard. Team members see only their own team's chats; the admin sees all and can move a chat to another team from the conversation.
+
+## Notifications
+
+Signed-in clients and staff see in-app notifications for new chat messages and newly published ongoing projects. They can opt in to browser push alerts from the bell menu in the header. Configure `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT` on the server to enable push; generate a key pair with `npx web-push generate-vapid-keys`. Push requires HTTPS (localhost is supported for development). Keep the private key server-side.
+
 - 18 sample listings and 4 sample developers are included, marked "Sample". Remove them in the team dashboard with "Remove sample data".
 - The site takes no payments. The "checked" ticks only mean something if the team has really seen the documents.
 - Fonts load from Google Fonts, so the first build needs internet.
