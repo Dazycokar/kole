@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default async function Projects() {
   const db = await readDb();
   const projects = db.properties
-    .filter((property) => property.published && property.ongoingProject)
+    .filter((property) => property.published && !property.demo && property.ongoingProject)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
   return (

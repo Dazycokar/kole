@@ -22,17 +22,18 @@ export default function HeroSlides({ slides }: { slides: Slide[] }) {
     return () => clearInterval(t);
   }, [slides.length]);
   if (!slides.length) return null;
-  const cur = slides[i];
+  const active = Math.min(i, slides.length - 1);
+  const cur = slides[active];
 
   return (
     <>
       {slides.map((s, n) => (
-        <span key={s.id} className={`hs${n === i ? " on" : ""}`} aria-hidden={n !== i}>
-          <Photo photo={{ src: s.photo, alt: n === i ? s.title : "", pos: "50% 55%" }} priority={n === 0} sizes="100vw" />
+        <span key={s.id} className={`hs${n === active ? " on" : ""}`} aria-hidden={n !== active}>
+          <Photo photo={{ src: s.photo, alt: n === active ? s.title : "", pos: "50% 55%" }} priority={n === 0} sizes="100vw" />
         </span>
       ))}
       <Link href={`/properties/${cur.id}?view=3d`} className="hs-cap" aria-label={`${cur.title}, ${cur.price}. Open in 3D`}>
-        <span className="hs-k">Now showing · {String(i + 1).padStart(2, "0")}/{String(slides.length).padStart(2, "0")}</span>
+        <span className="hs-k">Now showing · {String(active + 1).padStart(2, "0")}/{String(slides.length).padStart(2, "0")}</span>
         <b>{cur.title}</b>
         <span>
           {cur.place} · {cur.price}
@@ -42,7 +43,7 @@ export default function HeroSlides({ slides }: { slides: Slide[] }) {
       {slides.length > 1 && (
         <div className="hs-dots" role="group" aria-label="Choose hero photo">
           {slides.map((s, n) => (
-            <button key={s.id} type="button" aria-label={`Show ${s.title}`} aria-pressed={n === i} onClick={() => setI(n)} />
+            <button key={s.id} type="button" aria-label={`Show ${s.title}`} aria-pressed={n === active} onClick={() => setI(n)} />
           ))}
         </div>
       )}

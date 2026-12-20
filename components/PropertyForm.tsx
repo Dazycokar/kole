@@ -493,9 +493,10 @@ export default function PropertyForm({ initial, isAdmin, developers, projectMode
         {isAdmin && (
           <label className="check">
             <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} />
-            <span>Feature it on the home page</span>
+            <span>Show in homepage cover slideshow</span>
           </label>
         )}
+        {isAdmin && <p className="form-note">Only published properties selected here appear in the homepage header slideshow.</p>}
       </fieldset>
 
       <div className="pform-actions">

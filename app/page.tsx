@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getUser } from "@/lib/auth";
 import { readDb } from "@/lib/db";
 import { publishedOnly } from "@/lib/queries";
-import { AREA_PHOTO, pricePerSqm, savedIds, slugify, topBuildings, topLands } from "@/lib/lists";
+import { pricePerSqm, savedIds, slugify, topBuildings, topLands } from "@/lib/lists";
 import { naira, nairaShort } from "@/lib/format";
 import { PH } from "@/lib/seed";
 import { SITE } from "@/lib/site";
@@ -21,18 +21,21 @@ export default async function Home() {
   const [db, user] = await Promise.all([readDb(), getUser()]);
   const live = publishedOnly(db);
   const saved = savedIds(db, user);
+  const actualListings = live.filter((property) => !property.demo);
+  const recentListings = actualListings.slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const listedAreas = Array.from(
-    live.reduce((areas, property) => {
+    recentListings.reduce((areas, property) => {
       const key = `${property.city}:${property.area}`;
       const area = areas.get(key);
       if (area) area.count += 1;
-      else areas.set(key, { area: property.area, city: property.city, count: 1 });
+      else areas.set(key, { area: property.area, city: property.city, count: 1, photo: property.photos[0] ?? "" });
       return areas;
-    }, new Map<string, { area: string; city: string; count: number }>()),
+    }, new Map<string, { area: string; city: string; count: number; photo: string }>()),
   ).map(([, area]) => area);
 
   const tb = topBuildings(live, 5);
   const tl = topLands(live, 6);
+  const projects = recentListings.filter((property) => property.ongoingProject).slice(0, 3);
   const houses = live.filter((p) => p.type === "house").length;
   const lands = live.length - houses;
   const devCount = new Set(live.map((p) => p.developerId)).size;
@@ -40,9 +43,10 @@ export default async function Home() {
   for (const u of db.users) {
     if (u.role === "developer" && u.status === "active" && u.devType && live.some((p) => p.developerId === u.id)) devCountByType[u.devType] = (devCountByType[u.devType] ?? 0) + 1;
   }
-  const showcase = tb.find((p) => p.photos.length >= 2) ?? live.find((p) => p.photos.length >= 2);
+  const showcase = actualListings.find((p) => p.featured && p.photos.length >= 2)
+    ?? recentListings.find((p) => p.photos.length >= 2);
 
-  const slides = [...tb.slice(0, 3), ...tl.slice(0, 2)].map((p) => ({
+  const slides = actualListings.filter((p) => p.featured).map((p) => ({
     id: p.id, title: p.title, place: `${p.area}, ${p.city}`, price: nairaShort(p.price), photo: p.photos[0] ?? "",
   }));
 
@@ -102,27 +106,49 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 4. 3D showcase */}
-      {showcase && (
-        <section className="block showcase-band" id="in-3d">
-          <div className="wrap showcase">
-            <Reveal className="sc-copy">
-              <p className="kicker-d on-dark">New · 3D view</p>
-              <h2>See it from every side before you drive across town.</h2>
-              <p>Every Kolé listing with two or more photos opens in a 3D gallery you can drag. Developers can also add a 360° walk-around.</p>
-              <ul>
-                <li>Drag, swipe or use the arrow keys</li>
-                <li>Heart a property to add it to your shortlist</li>
-                <li>Ask the Kolé team anything in the chat</li>
-              </ul>
-              <div className="cta">
-                <Link className="btn solid" href={`/properties/${showcase.id}?view=3d`}>
-                  Open {showcase.title}
-                </Link>
+      {projects.length > 0 && (
+        <section className="block" id="ongoing-projects">
+          <div className="wrap">
+            <Reveal>
+              <div className="sec-head">
+                <h2>Ongoing projects</h2>
+                <p>Explore homes and estates currently in development.</p>
               </div>
             </Reveal>
-            <div className="sc-view">
-              <Ring3D photos={showcase.photos} title={showcase.title} />
+            <div className="grid">
+              {projects.map((project, i) => (
+                <Reveal key={project.id} delay={(i % 3) * 90} className="cell">
+                  <PropertyCard p={project} saved={saved.has(project.id)} />
+                </Reveal>
+              ))}
+            </div>
+            <div className="more-row">
+              <Link className="btn plain" href="/projects">Explore all ongoing projects</Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 4. 3D showcase */}
+      {showcase && (
+        <section className="experience-band" id="in-3d">
+          <div className="wrap">
+            <Reveal className="experience-heading">
+              <p className="kicker-d">A closer look</p>
+              <h2>Explore the space before you visit.</h2>
+              <p>Swipe or drag through real listing photos. Open the full view to inspect every detail.</p>
+            </Reveal>
+            <div className="experience-card">
+              <div className="experience-gallery">
+                <Ring3D photos={showcase.photos} title={showcase.title} />
+              </div>
+              <div className="experience-details">
+                <span className="experience-label">Featured property</span>
+                <h3>{showcase.title}</h3>
+                <p>{showcase.area}, {showcase.city}</p>
+                <b>{nairaShort(showcase.price)}</b>
+                <Link className="btn solid" href={`/properties/${showcase.id}?view=3d`}>Open the 3D gallery</Link>
+              </div>
             </div>
           </div>
         </section>
@@ -182,7 +208,7 @@ export default async function Home() {
           </Reveal>
           {listedAreas.length ? (
             <div className="alist">
-              {listedAreas.map(({ area, city, count }) => (
+              {listedAreas.map(({ area, city, count, photo }) => (
                 <Link key={`${city}:${area}`} href={`/areas/${slugify(area)}`} className="arow">
                   <span className="ar-name">{area}</span>
                   <span className="ar-city">{city}</span>
@@ -190,7 +216,7 @@ export default async function Home() {
                     {count} {count === 1 ? "listing" : "listings"}
                   </span>
                   <span className="ar-photo" aria-hidden="true">
-                    <Photo photo={{ src: AREA_PHOTO[area] ?? "", alt: "" }} sizes="220px" />
+                    <Photo photo={{ src: photo, alt: `${area} property` }} sizes="120px" />
                   </span>
                 </Link>
               ))}

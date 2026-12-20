@@ -5,7 +5,7 @@ import { AREAS, CITIES } from "@/lib/areas";
 import { getUser } from "@/lib/auth";
 import { readDb } from "@/lib/db";
 import { publishedOnly } from "@/lib/queries";
-import { AREA_PHOTO, savedIds, slugify } from "@/lib/lists";
+import { savedIds, slugify } from "@/lib/lists";
 import { nairaShort } from "@/lib/format";
 import Photo from "@/components/Photo";
 import PropertyCard from "@/components/PropertyCard";
@@ -28,7 +28,7 @@ export default async function AreaPage({ params }: { params: { slug: string } })
   if (!f) notFound();
   const [db, user] = await Promise.all([readDb(), getUser()]);
   const saved = savedIds(db, user);
-  const list = publishedOnly(db).filter((p) => p.area === f.area).sort((a, b) => b.price - a.price);
+  const list = publishedOnly(db).filter((p) => !p.demo && p.area === f.area && p.city === f.city).sort((a, b) => b.price - a.price);
   const houses = list.filter((p) => p.type === "house").length;
   return (
     <main className="page" id="top">
@@ -37,7 +37,7 @@ export default async function AreaPage({ params }: { params: { slug: string } })
           ← All areas
         </Link>
         <div className="area-hero">
-          <Photo photo={{ src: AREA_PHOTO[f.area] ?? "", alt: "" }} sizes="100vw" priority />
+          <Photo photo={{ src: list[0]?.photos[0] ?? "", alt: `${f.area} property` }} sizes="100vw" priority />
           <span className="card-shade" aria-hidden="true" />
           <div className="area-hero-in">
             <span className="pill">{f.city}</span>

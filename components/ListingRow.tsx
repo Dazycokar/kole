@@ -84,8 +84,8 @@ export default function ListingRow({ p, isAdmin, interest = 0 }: { p: Property; 
           {p.published ? "Live" : "Hidden"}
         </button>
         {isAdmin && (
-          <button type="button" className={`switch star${p.featured ? " on" : ""}`} aria-pressed={p.featured} disabled={busy} onClick={() => patch({ featured: !p.featured })} title="Feature on the home page">
-            {p.featured ? "★ Featured" : "☆ Feature"}
+          <button type="button" className={`switch star${p.featured ? " on" : ""}`} aria-pressed={p.featured} disabled={busy} onClick={() => patch({ featured: !p.featured })} title="Show in homepage cover slideshow">
+            {p.featured ? "★ Header" : "☆ Header"}
           </button>
         )}
         {isAdmin && (
