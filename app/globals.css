@@ -697,25 +697,19 @@ a.card-hit { display: block; }
 @media (max-width: 640px) { .l-row { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 12px; } .l-photo { grid-column: 1 / -1; grid-row: 1; height: 170px; } .l-rank { font-size: 1.8rem; } .l-main { grid-column: 2; } .l-nums { grid-column: 1 / -1; flex-wrap: wrap; gap: 16px; } .l-row .save { grid-column: 1 / -1; } }
 
 /* ===================== Homepage immersive property gallery ===================== */
-.experience-band { padding-block: clamp(56px, 8vw, 104px); background: var(--surface); }
-.experience-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 0.55fr); gap: 8px 36px; align-items: end; margin-bottom: 26px; }
-.experience-heading .kicker-d { grid-column: 1 / -1; margin: 0; }
-.experience-heading h2 { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 4.4rem); line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
-.experience-heading > p:last-child { max-width: 38ch; color: var(--muted); justify-self: end; }
-.experience-card { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr); overflow: hidden; border-radius: 36px; background: #20271f; box-shadow: var(--shadow); }
-.experience-gallery { min-width: 0; padding: clamp(14px, 2.4vw, 30px); background: linear-gradient(145deg, #e8e1d5, #d6cebf); }
+.experience-band { padding-block: clamp(56px, 8vw, 104px); background: #20271f; color: #f5f2eb; }
+.experience-card { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.experience-copy { display: grid; gap: 18px; align-content: start; }
+.experience-copy h2 { font-family: var(--font-display); font-size: clamp(2rem, 4.2vw, 3.5rem); line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance; }
+.experience-copy > p:not(.kicker-d) { max-width: 46ch; color: #b7b9ae; }
+.experience-copy ul { display: grid; gap: 10px; margin: 2px 0 6px; padding: 0; list-style: none; }
+.experience-copy li { position: relative; padding-left: 22px; color: #f5f2eb; }
+.experience-copy li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.experience-copy .btn { justify-self: start; }
+.experience-gallery { min-width: 0; padding: clamp(14px, 2.4vw, 30px); border-radius: 34px; background: linear-gradient(145deg, #e8e1d5, #d6cebf); }
 .experience-gallery .r3d-stage { height: clamp(360px, 42vw, 560px); border-radius: 26px; }
-.experience-details { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 18px; padding: clamp(28px, 4vw, 56px); color: #f5f2eb; }
-.experience-label { font-family: var(--font-mono); color: var(--accent); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
-.experience-details h3 { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 3.4rem); line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
-.experience-details p { color: #b7b9ae; }
-.experience-details > b { font-family: var(--font-display); font-size: 1.6rem; }
-.experience-details .btn { margin-top: 6px; }
 @media (max-width: 900px) {
-  .experience-heading { grid-template-columns: minmax(0, 1fr); }
-  .experience-heading > p:last-child { justify-self: start; }
   .experience-card { grid-template-columns: minmax(0, 1fr); }
-  .experience-details { padding: 28px; }
 }
 
 /* ===================== Kolé v2: land rail ===================== */

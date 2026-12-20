@@ -43,10 +43,9 @@ export default async function Home() {
   for (const u of db.users) {
     if (u.role === "developer" && u.status === "active" && u.devType && live.some((p) => p.developerId === u.id)) devCountByType[u.devType] = (devCountByType[u.devType] ?? 0) + 1;
   }
-  const showcase = actualListings.find((p) => p.featured && p.photos.length >= 2)
-    ?? recentListings.find((p) => p.photos.length >= 2);
-
-  const slides = actualListings.filter((p) => p.featured).map((p) => ({
+  const featuredListings = actualListings.filter((p) => p.featured);
+  const showcase = featuredListings[0];
+  const slides = featuredListings.map((p) => ({
     id: p.id, title: p.title, place: `${p.area}, ${p.city}`, price: nairaShort(p.price), photo: p.photos[0] ?? "",
   }));
 
@@ -130,24 +129,25 @@ export default async function Home() {
       )}
 
       {/* 4. 3D showcase */}
-      {showcase && (
+      {showcase && slides.length > 0 && (
         <section className="experience-band" id="in-3d">
           <div className="wrap">
-            <Reveal className="experience-heading">
-              <p className="kicker-d">A closer look</p>
-              <h2>Explore the space before you visit.</h2>
-              <p>Swipe or drag through real listing photos. Open the full view to inspect every detail.</p>
-            </Reveal>
             <div className="experience-card">
+              <Reveal className="experience-copy">
+                <p className="kicker-d on-dark">New · 3D view</p>
+                <h2>See it from every side before you drive across town.</h2>
+                <p>Every Kolé listing with two or more photos opens in a 3D gallery you can drag. Developers can also add a 360° walk-around.</p>
+                <ul>
+                  <li>Drag, swipe or use the arrow keys</li>
+                  <li>Heart a property to add it to your shortlist</li>
+                  <li>Ask the Kolé team anything in the chat</li>
+                </ul>
+                <Link className="btn solid" href={`/properties/${showcase.id}?view=3d`}>
+                  Open {showcase.title}
+                </Link>
+              </Reveal>
               <div className="experience-gallery">
-                <Ring3D photos={showcase.photos} title={showcase.title} />
-              </div>
-              <div className="experience-details">
-                <span className="experience-label">Featured property</span>
-                <h3>{showcase.title}</h3>
-                <p>{showcase.area}, {showcase.city}</p>
-                <b>{nairaShort(showcase.price)}</b>
-                <Link className="btn solid" href={`/properties/${showcase.id}?view=3d`}>Open the 3D gallery</Link>
+                <Ring3D photos={slides.map((slide) => slide.photo)} title="Featured properties" />
               </div>
             </div>
           </div>
@@ -324,7 +324,6 @@ export default async function Home() {
           <Link href="/partner">For developers</Link>
           <Link href="/saved">Saved</Link>
         </nav>
-        <p className="muted">Sample listings are for demonstration only.</p>
       </footer>
     </main>
   );
